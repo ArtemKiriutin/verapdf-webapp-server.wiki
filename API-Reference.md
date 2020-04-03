@@ -15,11 +15,11 @@ Create file resource:
 
 _Request_
 ```
-POST /api/file
+POST /api/storage/files
 Content-Type: multipart/form-data; boundary=---------------------------<random-text>
 
 -----------------------------<random-text>
-Content-Disposition: form-data; name="checksum"
+Content-Disposition: form-data; name="contentMD5"
 
 <file-md5-checksum>
 -----------------------------<random-text>
@@ -34,5 +34,67 @@ Content-Length: <file-size>
 
 _Response_
 ```
-TODO
+{
+    id: feafa5ff-ffce-4c14-aa8f-ca5710ef7df9,
+    contentMD5: e8a45acde0ba34b5871c787720f72c47,
+    contentType: application/pdf,
+    contentSize: 389194,
+    fileName: veraPDF-test.pdf
+}
+```
+
+Download file:
+
+_Request_
+```
+GET /api/storage/files/{fileId}
+MediaType: APPLICATION_OCTET_STREAM_VALUE
+```
+
+_Response_
+```
+File to download
+```
+
+Get file data:
+
+_Request_
+```
+GET /api/storage/files/{fileId}
+MediaType: APPLICATION_JSON_VALUE
+```
+
+_Response_
+```
+{
+    id: feafa5ff-ffce-4c14-aa8f-ca5710ef7df9,
+    contentMD5: e8a45acde0ba34b5871c787720f72c47,
+    contentType: application/pdf,
+    contentSize: 389194,
+    fileName: veraPDF-test.pdf
+}
+```
+
+### Status
+
+**Operations**
+
+Get build version info:
+
+_Request_
+```
+GET /api/storage/status/info
+```
+
+_Response_
+```
+{
+    "build": {
+        "artifact": "local-storage-service-server",
+        "name": "local-storage-service-server",
+        "time": "2020-04-03T08:29:51.906Z",
+        "version": "0.1.0-SNAPSHOT",
+        "group": "org.verapdf"
+    }
+}
 ```
