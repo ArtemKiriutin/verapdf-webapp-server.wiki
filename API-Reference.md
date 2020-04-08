@@ -10,7 +10,8 @@
 | fileName    | string      |             | Original file name                                                       |                  |
 | contentSize | integer     |             | File size in bytes                                                       |
 | contentType | string      |             | File type, (Mime-type parseable) i.e. application/pdf                    |
-| contentMD5  | string      |             | File checksum                                                            | 
+| contentMD5  | string      |             | File checksum                                                            |
+
 **Operations**
 
 Create file resource:
@@ -36,6 +37,7 @@ Content-Length: <file-size>
 
 _Response_
 ```
+Content-Type: application/json
 {
     id: feafa5ff-ffce-4c14-aa8f-ca5710ef7df9,
     contentMD5: e8a45acde0ba34b5871c787720f72c47,
