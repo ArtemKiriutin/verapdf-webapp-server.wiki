@@ -37,7 +37,9 @@ Content-Length: <file-size>
 
 _Response_
 ```
-Content-Type: application/json
+Headers:
+* Content-Type: application/json
+Body:
 {
     id: feafa5ff-ffce-4c14-aa8f-ca5710ef7df9,
     contentMD5: e8a45acde0ba34b5871c787720f72c47,
@@ -52,11 +54,15 @@ Download file:
 _Request_
 ```
 GET /api/file-storage/files/{fileId}
-MediaType: APPLICATION_OCTET_STREAM_VALUE
+Headers:
+* Accept : application/octet-stream , application/json
 ```
 
 _Response_
 ```
+Headers:
+* Content-Type: type of file being downloaded. E.g. application/pdf
+Body:
 File to download
 ```
 
@@ -65,11 +71,15 @@ Get file data:
 _Request_
 ```
 GET /api/file-storage/files/{fileId}
-MediaType: APPLICATION_JSON_VALUE
+Headers:
+* Accept : application/json
 ```
 
 _Response_
 ```
+Headers:
+* Content-Type: application/json
+Body:
 {
     id: feafa5ff-ffce-4c14-aa8f-ca5710ef7df9,
     contentMD5: e8a45acde0ba34b5871c787720f72c47,
@@ -92,6 +102,9 @@ GET /api/file-storage/status/info
 
 _Response_
 ```
+Headers:
+* Content-Type: application/json
+Body:
 {
     "build": {
         "artifact": "local-storage-service-server",
