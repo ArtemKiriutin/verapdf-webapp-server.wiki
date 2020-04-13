@@ -54,8 +54,6 @@ Download file:
 _Request_
 ```
 GET /api/file-storage/files/{fileId}
-Headers:
-* Accept : application/octet-stream , application/json
 ```
 
 _Response_
